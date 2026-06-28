@@ -43,7 +43,7 @@ warnings.filterwarnings("ignore")
 # --- configuration (CPU-friendly) ------------------------------------------ #
 LOOKBACK = 168          # one week of hourly history as input
 HORIZON = 24            # forecast one day ahead
-N_ORIGINS = 14          # rolling-origin evaluation folds
+N_ORIGINS = 30          # rolling-origin evaluation folds
 ORIGIN_STRIDE = 24      # step between consecutive origins (1 day)
 EPOCHS = 20
 PI_LEVEL = 0.90         # target prediction-interval coverage

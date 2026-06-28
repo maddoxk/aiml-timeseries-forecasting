@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "lookback": 168,
+    "horizon": 24,
+    "n_origins": 30,
+    "epochs": 20,
+    "pi_level": 0.9,
+    "series_len": 17520,
+    "runtime_sec": 337.6,
+    "resid_sd_mw": {
+      "LSTM": 648.1,
+      "GRU": 648.3,
+      "N-BEATS": 626.6
+    }
+  },
+  "results": {
+    "SeasonalNaive": {
+      "MAE": 810.002,
+      "RMSE": 1033.8971,
+      "MAPE": 9.6814,
+      "sMAPE": 9.6378,
+      "PI_coverage": 0.8903,
+      "PI_width": 3398.8043,
+      "PI_target": 0.9
+    },
+    "ETS": {
+      "MAE": 637.5735,
+      "RMSE": 800.1361,
+      "MAPE": 7.6868,
+      "sMAPE": 7.5891,
+      "PI_coverage": 0.9153,
+      "PI_width": 2632.3235,
+      "PI_target": 0.9
+    },
+    "LSTM": {
+      "MAE": 627.9599,
+      "RMSE": 788.3541,
+      "MAPE": 7.4501,
+      "sMAPE": 7.4506,
+      "PI_coverage": 0.8306,
+      "PI_width": 2132.3467,
+      "PI_target": 0.9
+    },
+    "GRU": {
+      "MAE": 624.3794,
+      "RMSE": 783.7182,
+      "MAPE": 7.3999,
+      "sMAPE": 7.4132,
+      "PI_coverage": 0.8333,
+      "PI_width": 2133.0447,
+      "PI_target": 0.9
+    },
+    "N-BEATS": {
+      "MAE": 629.1224,
+      "RMSE": 794.8651,
+      "MAPE": 7.4412,
+      "sMAPE": 7.477,
+      "PI_coverage": 0.8069,
+      "PI_width": 2061.6204,
+      "PI_target": 0.9
+    }
+  }
+}

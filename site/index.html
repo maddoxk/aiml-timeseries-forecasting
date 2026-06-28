@@ -2,7 +2,100 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Energy Load Forecasting Dashboard</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-</head><body>
-<h1>Energy Load Forecasting Dashboard</h1>
-<p>Build in progress. Figures and metrics will be published from real CPU backtest runs.</p>
+<style>
+  :root { --bg:#0f1419; --card:#1a2129; --fg:#e6edf3; --muted:#9aa7b4;
+           --accent:#58a6ff; --good:#3fb950; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+          background:var(--bg); color:var(--fg); line-height:1.55; }
+  header { padding:2.2rem 1.5rem 1.4rem; border-bottom:1px solid #222c36;
+            background:linear-gradient(180deg,#11202e,#0f1419); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 1.2rem; }
+  h1 { margin:0 0 .3rem; font-size:1.9rem; }
+  h2 { margin:2.2rem 0 .8rem; font-size:1.3rem; border-left:3px solid var(--accent);
+        padding-left:.6rem; }
+  .sub { color:var(--muted); }
+  .links a { color:var(--accent); margin-right:1.2rem; text-decoration:none; font-weight:600; }
+  .cards { display:flex; flex-wrap:wrap; gap:1rem; margin:1.4rem 0; }
+  .kpi { background:var(--card); border:1px solid #222c36; border-radius:10px;
+          padding:1rem 1.2rem; flex:1; min-width:150px; }
+  .kpi .v { font-size:1.7rem; font-weight:700; color:var(--good); }
+  .kpi .l { color:var(--muted); font-size:.85rem; }
+  img { width:100%; border-radius:10px; border:1px solid #222c36; background:#fff; }
+  figure { margin:1.2rem 0; } figcaption { color:var(--muted); font-size:.88rem; margin-top:.4rem; }
+  table { width:100%; border-collapse:collapse; background:var(--card);
+           border-radius:10px; overflow:hidden; font-variant-numeric:tabular-nums; }
+  th,td { padding:.6rem .7rem; text-align:right; border-bottom:1px solid #222c36; }
+  th:first-child,td:first-child { text-align:left; }
+  th { background:#222c36; color:var(--fg); font-size:.85rem; }
+  tr.best td { color:var(--good); font-weight:700; }
+  footer { color:var(--muted); padding:2rem 0; text-align:center; font-size:.85rem; }
+  code { background:#222c36; padding:.1rem .35rem; border-radius:4px; }
+</style></head><body>
+<header><div class="wrap">
+  <h1>Energy Load Forecasting Dashboard</h1>
+  <p class="sub">Rolling-origin backtest of classical vs. deep-learning forecasters on
+     hourly electricity load. 30 origins &middot; 24h
+     horizon &middot; 168h lookback &middot; CPU-trained PyTorch nets.</p>
+  <p class="links">
+    <a href="https://github.com/maddoxk/aiml-timeseries-forecasting">GitHub repo</a>
+    <a href="report.pdf">Research report (PDF)</a>
+  </p>
+</div></header>
+<div class="wrap">
+
+  <div class="cards">
+    <div class="kpi"><div class="v">624 MW</div>
+      <div class="l">Best MAE (GRU)</div></div>
+    <div class="kpi"><div class="v">7.40%</div>
+      <div class="l">Best MAPE (GRU)</div></div>
+    <div class="kpi"><div class="v">784 MW</div>
+      <div class="l">Best RMSE (GRU)</div></div>
+    <div class="kpi"><div class="v">83%</div>
+      <div class="l">90% PI coverage (GRU)</div></div>
+  </div>
+
+  <h2>Model comparison</h2>
+  <table>
+    <thead><tr><th>Model</th><th>MAE (MW)</th><th>RMSE (MW)</th><th>MAPE</th>
+      <th>sMAPE</th><th>PI cov.</th><th>PI width (MW)</th></tr></thead>
+    <tbody>
+<tr><td>SeasonalNaive</td><td>810.0</td><td>1033.9</td><td>9.68%</td><td>9.64%</td><td>0.89</td><td>3399</td></tr>
+<tr><td>ETS</td><td>637.6</td><td>800.1</td><td>7.69%</td><td>7.59%</td><td>0.92</td><td>2632</td></tr>
+<tr><td>LSTM</td><td>628.0</td><td>788.4</td><td>7.45%</td><td>7.45%</td><td>0.83</td><td>2132</td></tr>
+<tr class="best"><td>GRU</td><td>624.4</td><td>783.7</td><td>7.40%</td><td>7.41%</td><td>0.83</td><td>2133</td></tr>
+<tr><td>N-BEATS</td><td>629.1</td><td>794.9</td><td>7.44%</td><td>7.48%</td><td>0.81</td><td>2062</td></tr>
+    </tbody>
+  </table>
+  <p class="sub">Lower is better for MAE/RMSE/MAPE/sMAPE and PI width; PI coverage
+     should sit near the nominal 90%. Best MAE row highlighted.</p>
+  <figure><img src="figures/model_comparison.png" alt="Model comparison bars">
+    <figcaption>Point-error comparison across all five models.</figcaption></figure>
+
+  <h2>Predicted vs. actual</h2>
+  <figure><img src="figures/pred_vs_actual.png" alt="Predicted vs actual with PI">
+    <figcaption>GRU (best neural model) forecasts vs. actual load over five
+      rolling-origin days, with the 90% prediction interval.</figcaption></figure>
+
+  <h2>Error analysis</h2>
+  <figure><img src="figures/error_by_horizon.png" alt="Error by horizon">
+    <figcaption>MAE grows with the forecast lead time; neural nets degrade more
+      gracefully than the seasonal-naive baseline.</figcaption></figure>
+
+  <h2>Prediction-interval calibration</h2>
+  <figure><img src="figures/calibration.png" alt="PI calibration">
+    <figcaption>Empirical coverage of each model's 90% interval
+      vs. the nominal target (dashed line).</figcaption></figure>
+
+  <h2>Dataset</h2>
+  <figure><img src="figures/series_overview.png" alt="Series overview">
+    <figcaption>First 30 days of the reproducible hourly load series, showing daily
+      and weekly seasonality. Regenerate with <code>python -m src.data</code>.</figcaption></figure>
+
+</div>
+<footer>
+  Built by Maddox Krape &middot; MIT License &middot; backtest runtime
+  338s on CPU &middot;
+  <a href="https://github.com/maddoxk/aiml-timeseries-forecasting" style="color:var(--accent)">source</a>
+</footer>
 </body></html>
